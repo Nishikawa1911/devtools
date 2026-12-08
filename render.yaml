@@ -1,0 +1,19 @@
+# Render.com Blueprint: репозиторийді Render-ге қосқанда DevTools Course осы баптаулармен іске қосылады.
+# Құпия мәндер (оқытушы логині мен құпиясөзі) мұнда ЖАЗЫЛМАЙДЫ - оларды Render өзі сұрайды.
+services:
+  - type: web
+    name: devtools
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm ci
+    startCommand: node server.js     # .env файлы Render-де жоқ, мәндер орта айнымалыларынан алынады
+    healthCheckPath: /
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: TEACHER_LOGIN
+        sync: false                  # оқытушы логині
+      - key: TEACHER_PASSWORD
+        sync: false                  # оқытушы құпиясөзі
